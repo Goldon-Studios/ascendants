@@ -1,0 +1,509 @@
+@import "tailwindcss";
+
+*,
+html,
+body {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --primaryColor: #282a57;
+  --secondaryColor: #e4e4e4;
+  --font-oskari: var(--font-oskarig2);
+}
+
+@theme inline {
+  --font-oskarig2: var(--font-oskarig2);
+  --font-oskarig2light: var(--font-oskarig2light);
+  --font-badaboom: var(--font-badaboom);
+  --breakpoint-3xl: 135rem;
+  --breakpoint-4xl: 156rem;
+}
+
+body {
+  /* font-family: 'Montserrat', sans-serif; */
+  background-color: white;
+  /* background: url("/assets/background/page1/BG1.webp") no-repeat center center fixed; */
+  background-size: cover;
+  color: var(--secondaryColor);
+}
+
+.parallax-outer {
+  overflow: hidden;
+  /* contain: strict; */
+  /* Limits browser recalculations */
+  will-change: transform;
+  /* Hint for browser optimization */
+  backface-visibility: hidden;
+  /* Improve rendering performance */
+  perspective: 1000px;
+  /* Enable hardware acceleration */
+}
+
+.parallax-outer-mobile {
+  overflow: hidden;
+  /* contain: strict; */
+  /* Limits browser recalculations */
+  will-change: transform;
+  /* Hint for browser optimization */
+  backface-visibility: hidden;
+  /* Improve rendering performance */
+  perspective: 1000px;
+  width: 100vw;
+  /* Enable hardware acceleration */
+}
+
+.parallax {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+.parallax img {
+  position: absolute;
+}
+
+/* .mountain-3,
+.mountain-2,
+.mountain-1,
+.clouds-bottom,
+.clouds-left,
+.clouds-right,
+.sun,
+.character2 {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+} */
+
+
+.mountain-3 {
+  width: 63%;
+  /* width: 48%; */
+  bottom: 0px;
+  right: 0;
+  z-index: 4;
+}
+
+.mountain-3-tablet {
+  /* width: 75%;
+  bottom: 0px;
+  right: -20;
+  z-index: 4; */
+  width: auto;
+  height: 60vh;
+  bottom: 0px;
+  right: 0;
+  z-index: 4;
+  padding: 0rem -2rem;
+  object-fit: cover;
+  overflow: visible;
+}
+
+
+.mountain-3-mobile{
+  position: absolute;
+  bottom: 0rem;
+  right: -2rem;
+  width: 40rem;
+  height: 60vh;
+  z-index: 10;
+}
+
+.mountain-3-mobile img{
+
+  /* width: rem; */
+  height: 90vh;
+  object-fit: cover;
+
+  bottom: 0;
+  right: 0;
+}
+
+
+.character2 {
+  width: 48%;
+  bottom: 100px;
+  right: 0;
+  opacity: 0;
+  z-index: 4;
+}
+
+.character2-tablet {
+  width: 55%;
+  bottom: 100px;
+  right: 0;
+  opacity: 0;
+  z-index: 4;
+}
+
+.character2-mobile {
+  width: auto;
+  height: 70vh;
+  bottom: 0px;
+  z-index: 4;
+  padding: 0rem -2rem;
+  object-fit: cover;
+  overflow: visible;
+  opacity: 0;
+}
+
+
+/* In global styles like globals.css */
+body.disable-scroll {
+  overflow: hidden;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+
+.mountain-2 {
+  width: 100%;
+  bottom: 2px;
+  z-index: 2;
+}
+
+.mountain-1 {
+  width: 100%;
+  bottom: -60px;
+  z-index: 3;
+}
+
+.mountain-2-mobile {
+  height: 20rem;
+  width: 100vw;
+  bottom: 2px;
+  z-index: 1;
+}
+
+.mountain-1-mobile {
+  width: 100%;
+  height: 10rem;
+  bottom: 0px;
+  z-index: 1;
+}
+
+.sun {
+  top: 73.8%;
+  left: 68.75%;
+  transform: translate(-50%, -91%);
+  width: 22.2%;
+}
+
+.sun-tablet {
+  top: 67.8%;
+  left: 65.75%;
+  transform: translate(-50%, -91%);
+  width: 27.2%;
+}
+
+.sun-mobile {
+  top: 73.8%;
+  left: 60.75%;
+  transform: translate(-70%, -120%);
+  width: 60%;
+}
+
+
+.clouds-left {
+  left: 100%;
+  width: 30%;
+  top: -12%;
+}
+
+.clouds-right {
+  left: 200%;
+  width: 35%;
+  top: -20%;
+}
+
+.clouds-bottom {
+  bottom: 42%;
+  left: 130%;
+  width: 22%;
+}
+
+.clouds-left-mobile {
+  left: 98%;
+  width: 70%;
+  top: -5%;
+}
+
+.clouds-right-mobile {
+  left: 200%;
+  width: 50%;
+  top: 10%;
+}
+
+.clouds-bottom-mobile {
+  bottom: 42%;
+  left: 150%;
+  width: 60%;
+}
+
+@media screen and (orientation: landscape) {
+  .mountain-3-tablet{
+    height: 100vh;
+  }
+}
+
+@media screen and (orientation: landscape) and (max-width: 1000px) {
+ .mountain-3-mobile{
+  position: absolute;
+  width: 100vw;
+  top: -2rem;
+  right: 0rem;
+  width: 40rem;
+  height: 100vh;
+  z-index: 10;
+}
+
+
+  
+}
+
+
+@media screen and (orientation: landscape) and (min-width: 650px) and (max-height: 1400px) {
+  .sun-mobile {
+
+
+    top: 73.8%;
+    left: 66.75%;
+    transform: translate(-50%, -91%);
+    width: 22.2%;
+  }
+
+  .clouds-left-mobile {
+    left: -20%;
+    width: 30%;
+    top: -10%;
+  }
+
+  .clouds-right-mobile {
+    right: 15%;
+    width: 25%;
+    top: -20%;
+  }
+
+  .clouds-bottom-mobile {
+    bottom: 30%;
+    left: 10%;
+    width: 20%;
+  }
+
+  .character2-mobile {
+    right: 0;
+    height: auto;
+    width: 48%;
+  }
+
+  .mountain-3-mobile {
+    right: 0;
+    height: auto;
+    width: 100%;
+    bottom: -20;
+    object-fit: fill;
+  }
+
+  /* .mountain-3-mobile img{
+    right: -10rem;
+    position: relative;
+  } */
+
+  .mountain-3-mobile img{
+
+      width: auto;
+      height: 30rem;
+      right:0;
+
+    }
+
+  .maintext-sub{
+    padding-right: 1rem;
+  }
+
+}
+
+@media screen and (orientation: portrait) and (min-width: 800px) and (max-height: 1600px) {
+  
+  .maintext-mobile{
+    width: 100vw;
+  }
+
+  .maintext-mobile p{
+    text-align: center;
+  }
+
+  .maintext-sub{
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .maintext-sub2{
+    padding-left: 2rem;
+    padding-right: 2rem;
+    text-align: center;
+    /* font-size: 5rem; */
+  }
+
+  .sun-mobile {
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -91%);
+    width: 42.2%;
+  }
+
+  .clouds-left-mobile {
+    left: -20%;
+    width: 30%;
+    top: -10%;
+  }
+
+  .clouds-right-mobile {
+    right: 15%;
+    width: 25%;
+    top: -20%;
+  }
+
+  .clouds-bottom-mobile {
+    bottom: 30%;
+    left: 10%;
+    width: 20%;
+  }
+
+  .character2-mobile {
+    /* right: 0; */
+    height: auto;
+    object-fit: fill;
+    width: 100vw;
+    /* width: 48%; */
+  }
+
+  /* .mountain-3-mobile {
+
+    height: auto;
+    
+    bottom: -15rem;
+    object-fit: fill;
+  } */
+
+  .mountain-3-mobile{
+    position: absolute;
+    bottom: 0rem;
+    /* left: -5rem; */
+    right: 0;
+    width: 100vw;
+    height: 90rem;
+    z-index: 10;
+
+  }
+
+  .mountain-3-mobile img{
+    height: 80vh;
+    width: 90rem;
+    bottom: 0rem;
+    left:-5rem;
+    object-fit: fill;
+    /* width: 250rem;
+    height: 80rem; */
+    /* width: 100rem;
+    height: 70rem;
+    left:-5rem;
+    object-fit: cover; */
+    /* position: relative;
+    bottom: 0; */
+    /* left:-5rem; */
+    /* object-fit: contain; */
+
+    /* height: 85vh;
+    
+    bottom: 0px;
+    right: 0;
+
+    z-index: 10; */
+    /* position: relative;
+    width: auto;
+    height: 80vh;
+    bottom: 0px;
+    right: 20;
+    z-index: 10; */
+    /* padding: 0rem -2rem; */
+    /* object-fit: cover;
+    overflow: visible; */
+  }
+
+}
+
+.stars {
+  top: -550px;
+  left: 0;
+  width: 100%;
+}
+
+.copy {
+  position: absolute;
+  bottom: 0%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  color: var(--secondaryColor);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 0;
+}
+
+.copy h1 {
+  font-size: 10rem;
+}
+
+.copy span {
+  background-color: var(--secondaryColor);
+  color: var(--primaryColor);
+  padding: 1rem;
+  font-weight: 800;
+  border-radius: 0.5rem;
+  opacity: 0;
+}
+
+.about {
+  color: var(--secondaryColor);
+  padding-left: 10%;
+  padding-bottom: 20%;
+}
+
+.about h2 {
+  color: var(--secondaryColor);
+  font-size: 5rem;
+}
+
+.about p {
+  margin-top: 20px;
+  width: 50%;
+}
+
+.mountain-3,
+.clouds-bottom,
+.clouds-left,
+.clouds-right,
+.sun,
+.character2 {
+  will-change: transform, opacity;
+}
+
+.will-change {
+  will-change: transform, opacity;
+}
+
+.mountain-1-mobile,
+.mountain-2-mobile,
+.mountain-3-mobile,
+.clouds-left-mobile,
+.clouds-bottom-mobile,
+.clouds-right-mobile {
+  will-change: transform, opacity;
+}
